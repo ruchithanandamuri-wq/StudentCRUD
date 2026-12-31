@@ -6,21 +6,24 @@ const Student = require("../models/Student");
  
 // CREATE - Add New Student
 router.post("/", async (req, res) => {
-    try {
-        const student = new Student(req.body);
- 
-        const savedStudent = await student.save();
- 
-        res.status(201).json({
-            message: "Student Added Successfully",
-            student: savedStudent
-        });
- 
-    } catch (error) {
-        res.status(400).json({
-            message: error.message
-        });
-    }
+    try {
+        console.log("Student Data:", req.body);
+
+        const student = new Student(req.body);
+        const savedStudent = await student.save();
+
+        res.status(201).json({
+            message: "Student Added Successfully",
+            student: savedStudent
+        });
+
+    } catch (error) {
+        console.error("Add Student Error:", error);
+
+        res.status(400).json({
+            message: error.message
+        });
+    }
 });
  
 // READ - Get All Students
